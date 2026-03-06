@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ascenty · Generadores (abre + descarga) · PDF tablet</title>
+    <!-- Precargar librerías críticas -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    
+    <!-- CSS ORIGINAL COMPLETO - SIN CAMBIOS VISUALES -->
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #f2f2f2;
+            --success-color: #4CAF50;
+            --check-color: #4CAF50;
+            --danger-color: #f44336;
+            --warning-color: #ff9800;
+            --text-color: #333;
+            --border-color: #ddd;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --accent-color: #2196F3;
+            --highlight-bg: rgba(0, 102, 204, 0.1);
+        }
+       
+        /* ===== TEMAS DE COLOR ===== */
+        .theme-blue {
+            --primary-color: #0066cc;
+            --secondary-color: #e6f2ff;
+            --success-color: #4CAF50;
+            --check-color: var(--success-color);
+            --danger-color: #f44336;
+            --warning-color: #ff9800;
+            --accent-color: #2196F3;
+            --highlight-bg: rgba(0, 102, 204, 0.1);
+        }
+
+        .theme-orange {
+            --primary-color: #ff6600;
+            --secondary-color: #fff3e6;
+            --success-color: #4CAF50;
+            --check-color: var(--success-color);
+            --danger-color: #f44336;
+            --warning-color: #ff9800;
+            --accent-color: #ff9933;
+            --highlight-bg: rgba(255, 102, 0, 0.1);
+        }
+
+        .theme-purple {
+            --primary-color: #663399;
+            --secondary-color: #f3e6ff;
+            --success-color: #4CAF50;
+            --check-color: var(--success-color);
+            --danger-color: #f44336;
+            --warning-color: #ff9800;
+            --accent-color: #9966cc;
+            --highlight-bg: rgba(102, 51, 153, 0.1);
+        }
+
+        .theme-blue h1,
+        .theme-blue h2,
+        .theme-blue h3,
+        .theme-blue .param-header {
+            color: var(--primary-color) !important;
+        }
+
+        .theme-orange h1,
+        .theme-orange h2,
+        .theme-orange h3,
+        .theme-orange .param-header {
+            color: var(--primary-color) !important;
+        }
+
+        .theme-purple h1,
+        .theme-purple h2,
+        .theme-purple h3,
+        .theme-purple .param-header {
+            color: var(--primary-color) !important;
+        }
+
+        .theme-blue th,
+        .theme-blue .param-group {
+            background-color: var(--highlight-bg) !important;
+        }
+
+        .theme-orange th,
+        .theme-orange .param-group {
+            background-color: var(--highlight-bg) !important;
+        }
+
+        .theme-purple th,
+        .theme-purple .param-group {
+            background-color: var(--highlight-bg) !important;
+        }
+
+        .theme-blue .share-btn.word {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-orange .share-btn.word {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-purple .share-btn.word {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-blue .signature-section,
+        .theme-blue .observations {
+            border-left: 4px solid var(--primary-color) !important;
+        }
+
+        .theme-orange .signature-section,
+        .theme-orange .observations {
+            border-left: 4px solid var(--primary-color) !important;
+        }
+
+        .theme-purple .signature-section,
+        .theme-purple .observations {
+            border-left: 4px solid var(--primary-color) !important;
+        }
+
+        .theme-blue #pdfBtn,
+        .theme-blue #clearBtn {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-orange #pdfBtn,
+        .theme-orange #clearBtn {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-purple #pdfBtn,
+        .theme-purple #clearBtn {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-blue .editable-field:focus {
+            border-bottom-color: var(--primary-color) !important;
+            box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.3) !important;
+        }
+
+        .theme-orange .editable-field:focus {
+            border-bottom-color: var(--primary-color) !important;
+            box-shadow: 0 0 0 2px rgba(255, 102, 0, 0.3) !important;
+        }
+
+        .theme-purple .editable-field:focus {
+            border-bottom-color: var(--primary-color) !important;
+            box-shadow: 0 0 0 2px rgba(102, 51, 153, 0.3) !important;
+        }
+
+        .theme-blue .signature-pad {
+            border-color: var(--primary-color) !important;
+        }
+
+        .theme-orange .signature-pad {
+            border-color: var(--primary-color) !important;
+        }
+
+        .theme-purple .signature-pad {
+            border-color: var(--primary-color) !important;
+        }
+
+        .theme-blue .status-dot.saved {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-orange .status-dot.saved {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-purple .status-dot.saved {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-blue #generador-select,
+        .theme-blue #tipo-prueba-select {
+            border-color: var(--primary-color) !important;
+        }
+
+        .theme-orange #generador-select,
+        .theme-orange #tipo-prueba-select {
+            border-color: var(--primary-color) !important;
+        }
+
+        .theme-purple #generador-select,
+        .theme-purple #tipo-prueba-select {
+            border-color: var(--primary-color) !important;
+        }
+
+        .theme-blue .field-required {
+            border-left-color: var(--primary-color) !important;
+        }
+
+        .theme-orange .field-required {
+            border-left-color: var(--primary-color) !important;
+        }
+
+        .theme-purple .field-required {
+            border-left-color: var(--primary-color) !important;
+        }
+
+        .theme-blue .required-field::after {
+            color: var(--primary-color) !important;
+        }
+
+        .theme-orange .required-field::after {
+            color: var(--primary-color) !important;
+        }
+
+        .theme-purple .required-field::after {
+            color: var(--primary-color) !important;
+        }
+
+        .theme-blue .datetime-updated {
+            animation: highlight-blue 1s ease !important;
+        }
+
+        .theme-orange .datetime-updated {
+            animation: highlight-orange 1s ease !important;
+        }
+
+        .theme-purple .datetime-updated {
+            animation: highlight-purple 1s ease !important;
+        }
+
+        @keyframes highlight-blue {
+            0% { background-color: rgba(0, 102, 204, 0.2); }
+            100% { background-color: rgba(255, 255, 255, 0.8); }
+        }
+
+        @keyframes highlight-orange {
+            0% { background-color: rgba(255, 102, 0, 0.2); }
+            100% { background-color: rgba(255, 255, 255, 0.8); }
+        }
+
+        @keyframes highlight-purple {
+            0% { background-color: rgba(102, 51, 153, 0.2); }
+            100% { background-color: rgba(255, 255, 255, 0.8); }
+        }
+
+        .theme-blue .modal-button.confirm {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-orange .modal-button.confirm {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-purple .modal-button.confirm {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-blue .save-status {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-orange .save-status {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-purple .save-status {
+            background-color: var(--primary-color) !important;
+        }
+
+        .theme-blue .spinner {
+            border-top-color: var(--primary-color) !important;
+        }
+
+        .theme-orange .spinner {
+            border-top-color: var(--primary-color) !important;
+        }
+
+        .theme-purple .spinner {
+            border-top-color: var(--primary-color) !important;
+        }
+
+        .section-title {
+            font-weight: bold;
+            background-color: var(--primary-color);
+            color: white !important;
+            padding: 8px 12px;
+            margin: 15px 0 10px 0;
+            border-radius: 4px;
+            font-size: 18px;
+        }
+
+        .theme-blue .section-title,
+        .theme-orange .section-title,
+        .theme-purple .section-title {
+            color: white !important;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.5;
+            color: var(--text-color);
+            -webkit-text-size-adjust: 100%;
+            touch-action: manipulation;
+            padding: 10px;
+            font-size: 16px;
+            overscroll-behavior-y: contain;
+            background-color: #f9f9f9;
+        }
+       
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+       
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            background: white;
+        }
+       
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+            vertical-align: middle;
+        }
+       
+        th {
+            background-color: var(--secondary-color);
+            font-weight: bold;
+        }
+       
+        .header-table {
+            margin-bottom: 20px;
+            width: 100%;
+        }
+       
+        .header-table td {
+            border: none;
+            padding: 8px;
+        }
+       
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+       
+        h1 {
+            font-size: 28px;
+        }
+       
+        h2 {
+            font-size: 22px;
+            margin-top: 0;
+        }
+       
+        h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+        }
+       
+        .signature-section {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+       
+        .sharing-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+       
+        .sharing-buttons button {
+            padding: 12px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            min-height: 44px;
+            -webkit-tap-highlight-color: transparent;
+            transition: all 0.3s;
+        }
+       
+        .sharing-buttons button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+       
+        .sharing-buttons button:active {
+            transform: translateY(0);
+        }
+       
+        .parameters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+       
+        .param-group {
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 6px;
+        }
+       
+        .param-header {
+            font-weight: bold;
+            text-align: center;
+            background-color: var(--secondary-color);
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+       
+        .editable-field {
+            border-bottom: 2px dashed #999;
+            min-width: 60px;
+            display: inline-block;
+            padding: 6px;
+            transition: all 0.3s;
+            min-height: 44px;
+            font-size: 16px;
+            box-sizing: border-box;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+       
+        .editable-field:focus {
+            outline: none;
+            border-bottom: 2px solid var(--primary-color);
+            background-color: #f0f8ff;
+            box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.3);
+        }
+       
+        .check-field {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #999;
+            display: inline-block;
+            margin: 0 8px;
+            vertical-align: middle;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+       
+        .check-field:hover {
+            border-color: var(--primary-color);
+        }
+       
+        .checked {
+            background-color: var(--check-color);
+            position: relative;
+            border-color: var(--check-color);
+        }
+
+        .checked::after {
+            content: "✓";
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18px;
+        }
+       
+        .observations {
+            margin-top: 20px;
+        }
+       
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            resize: vertical;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+       
+        textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.3);
+        }
+       
+        @media print {
+            .sharing-buttons, button {
+                display: none !important;
+            }
+           
+            body {
+                font-size: 12pt;
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+           
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+           
+            .editable-field {
+                border-bottom: 1px solid #333 !important;
+                background: transparent !important;
+            }
+           
+            .check-field.checked {
+                background-color: #000 !important;
+            }
+           
+            .signature-clear, .signature-save, .signature-buttons {
+                display: none !important;
+            }
+           
+            .signature-display {
+                display: block !important;
+                border: none !important;
+            }
+           
+            .signature-pad {
+                display: none !important;
+            }
+        }
+       
+        .logo-container {
+            text-align: right;
+        }
+       
+        .logo-container img {
+            height: 60px;
+        }
+       
+        select.editable-field {
+            border: 2px dashed #999;
+            padding: 8px;
+            min-width: 140px;
+            background-color: transparent;
+            font-size: 16px;
+            border-radius: 4px;
+        }
+       
+        .generator-selector {
+            margin-bottom: 20px;
+            padding: 12px;
+            background-color: var(--secondary-color);
+            border-radius: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+       
+        .generator-selector label {
+            font-weight: bold;
+            margin-right: 8px;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+       
+        .generator-selector select {
+            padding: 8px;
+            border-radius: 6px;
+            border: 2px solid var(--primary-color);
+            font-size: 16px;
+            min-height: 44px;
+            min-width: 200px;
+        }
+       
+        .share-buttons-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+       
+        .share-btn {
+            padding: 12px 20px;
+            border-radius: 6px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            min-height: 44px;
+            -webkit-tap-highlight-color: transparent;
+        }
+       
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+       
+        .share-btn:active {
+            transform: translateY(0);
+        }
+       
+        .share-btn.word {
+            background-color: #2B579A;
+        }
+       
+        .share-btn.copy {
+            background-color: #6c757d;
+        }
+       
+        .share-icon {
+            width: 20px;
+            height: 20px;
+        }
+       
+        .save-status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 18px;
+            background-color: var(--success-color);
+            color: white;
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 16px;
+            z-index: 1000;
+        }
+       
+        .save-status.show {
+            opacity: 1;
+        }
+       
+        .signature-pad {
+            width: 100%;
+            height: 200px;
+            touch-action: none;
+            box-sizing: border-box;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background-color: white;
+            cursor: crosshair;
+            max-width: 400px;
+        }
+       
+        .signature-clear {
+            margin-top: 12px;
+            padding: 8px 16px;
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+       
+        .signature-clear:hover {
+            opacity: 0.9;
+        }
+       
+        .signature-save {
+            margin-top: 12px;
+            padding: 8px 16px;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-left: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+       
+        .signature-save:hover {
+            opacity: 0.9;
+        }
+       
+        .signature-container {
+            margin-top: 20px;
+        }
+       
+        .signature-display {
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            margin-top: 12px;
+            max-width: 400px;
+            display: none;
+        }
+       
+        .signature-buttons {
+            display: flex;
+            gap: 12px;
+        }
+       
+        .validation-error {
+            border-bottom: 2px solid var(--danger-color) !important;
+            background-color: #ffe6e6 !important;
+        }
+       
+        .validation-message {
+            color: var(--danger-color);
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+       
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+       
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+       
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .word-generating {
+            position: relative;
+            pointer-events: none;
+        }
+
+        .word-generating::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: word-spin 1s linear infinite;
+        }
+
+        @keyframes word-spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+       
+        .touch-feedback:active {
+            transform: scale(0.96);
+            opacity: 0.8;
+        }
+       
+        .scrollable-area {
+            -webkit-overflow-scrolling: touch;
+            overflow-y: auto;
+            height: 100vh;
+        }
+       
+        .select-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+       
+        .select-container span {
+            flex: 1;
+        }
+       
+        .select-container select {
+            margin-left: 10px;
+            min-width: 140px;
+        }
+       
+        @media (max-width: 1024px) {
+            body {
+                padding: 15px;
+                font-size: 18px;
+            }
+           
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+           
+            .parameters {
+                grid-template-columns: repeat(2, 1fr);
+            }
+           
+            .signature-section > div {
+                width: 100% !important;
+                margin-bottom: 25px;
+            }
+           
+            h1 {
+                font-size: 32px;
+            }
+           
+            h2 {
+                font-size: 26px;
+            }
+           
+            h3 {
+                font-size: 24px;
+            }
+        }
+       
+        @media (max-width: 768px) {
+            .header-table td {
+                display: block;
+                width: 100% !important;
+                text-align: left !important;
+                padding: 8px 10px !important;
+            }
+           
+            .parameters {
+                grid-template-columns: 1fr;
+            }
+           
+            .share-buttons-container {
+                flex-direction: column;
+            }
+           
+            .share-btn {
+                width: 100%;
+                margin-bottom: 12px;
+                justify-content: center;
+            }
+           
+            .signature-pad {
+                height: 180px;
+            }
+           
+            .generator-selector {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+           
+            .generator-selector select {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .editable-field, .check-field, button, select {
+                min-height: 48px;
+                min-width: 48px;
+            }
+
+            .select-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .select-container select {
+                margin-left: 0;
+                margin-top: 8px;
+                width: 100%;
+            }
+        }
+
+        .ticket-container {
+            display: inline;
+        }
+       
+        .auto-save-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: var(--success-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+       
+        .auto-save-indicator.show {
+            opacity: 1;
+        }
+       
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+       
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+       
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+       
+        .modal-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+       
+        .modal-button.confirm {
+            background-color: var(--primary-color);
+            color: white;
+        }
+       
+        .modal-button.cancel {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        .validation-container {
+            position: relative;
+            display: inline-block;
+        }
+       
+        .validation-message {
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            font-size: 12px;
+            color: var(--danger-color);
+            display: none;
+        }
+       
+        .validation-error + .validation-message {
+            display: block;
+        }
+
+        .signature-pad-container {
+            position: relative;
+            touch-action: none;
+        }
+       
+        .signature-instruction {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #999;
+            font-style: italic;
+            pointer-events: none;
+            text-align: center;
+            width: 80%;
+        }
+       
+        .signature-pad.drawing ~ .signature-instruction {
+            display: none;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+       
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ccc;
+        }
+       
+        .status-dot.saving {
+            background-color: var(--warning-color);
+            animation: pulse 1.5s infinite;
+        }
+       
+        .status-dot.saved {
+            background-color: var(--success-color);
+        }
+       
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        .required-field {
+            position: relative;
+        }
+       
+        .required-field::after {
+            content: "*";
+            color: var(--danger-color);
+            margin-left: 4px;
+        }
+       
+        .generating {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+       
+        .number-input {
+            text-align: right;
+            width: 60px;
+        }
+       
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background-color: #f0f0f0;
+            margin-top: 10px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+       
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+       
+        .selector-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+       
+        .selector-label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+       
+        .datetime-field {
+            border-bottom: 2px dashed #999;
+            min-width: 60px;
+            display: inline-block;
+            padding: 6px;
+            min-height: 44px;
+            font-size: 16px;
+            box-sizing: border-box;
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #666;
+        }
+       
+        .datetime-updated {
+            animation: highlight 1s ease;
+        }
+       
+        @keyframes highlight {
+            0% { background-color: rgba(0, 102, 204, 0.2); }
+            100% { background-color: rgba(255, 255, 255, 0.8); }
+        }
+       
+        .field-required {
+            border-left: 3px solid var(--danger-color);
+            padding-left: 5px;
+        }
+        
+        .theme-blue .header-table tr {
+            background-color: var(--secondary-color) !important;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .theme-orange .header-table tr {
+            background-color: var(--secondary-color) !important;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .theme-purple .header-table tr {
+            background-color: var(--secondary-color) !important;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .header-table td {
+            padding: 12px 15px !important;
+            border: none !important;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .header-table tr:hover td {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    
+        .word-generating {
+            position: relative;
+            pointer-events: none;
+        }
+
+        .floating-next-button {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            z-index: 999;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+               
+        .floating-next-button:hover {
+            transform: scale(1.1);
+        }
+               
+        .floating-next-button:active {
+            transform: scale(0.95);
+        }
+               
+        .floating-next-button.show {
+            display: flex;
+        }
+               
+        .floating-next-button span {
+            font-size: 10px;
+            margin-top: 2px;
+        }
+
+        .currently-focused {
+            animation: pulse-border 2s infinite;
+            border: 2px solid var(--primary-color) !important;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.2) !important;
+        }
+               
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.2); }
+            50% { box-shadow: 0 0 0 5px rgba(0, 102, 204, 0.4); }
+            100% { box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.2); }
+        }
+
+        #fecha-auto {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+
+        .fecha-auto-label {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            user-select: none;
+            vertical-align: middle;
+        }
+
+        .datetime-field[contenteditable="true"] {
+            background-color: #ffffff;
+            border-bottom: 2px dashed #999;
+        }
+
+        .datetime-field[contenteditable="false"] {
+            background-color: #f5f5f5;
+            color: #666;
+            cursor: default;
+            border-bottom: 2px dashed #ccc;
+        }
+
+        .custom-toast {
+            animation: fadeInOut 3s ease;
+        }
+        
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translate(-50%, 20px); }
+            10% { opacity: 1; transform: translate(-50%, 0); }
+            90% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, -20px); }
+        }
+
+        .initial-loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.3s;
+        }
+        .initial-loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style> 
+</head>
+<body class="theme-orange">
+    <div class="initial-loading" id="initialLoading">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="container">
+        <div id="form-container">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <div>
+                    <div class="logo-container" style="text-align: left;">
+                         <img src="data:image/jpeg;base64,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" alt="Logo Ascenty" class="logo-img logo-light">
+                    </div>
+                    <h2>GENERADOR - <span id="nombre-generador-seleccionado">GENERADOR GR A 1.1</span></h2>
+                </div>
+            </div>
+           
+            <div class="generator-selector">
+                <div class="selector-group">
+                    <span class="selector-label">Seleccione el generador:</span>
+                    <select id="generador-select" class="editable-field">
+                        <option value="GR A 1.1">Generador A1.1</option>
+                        <option value="GR B 1.1">Generador B1.1</option>
+                        <option value="GR C 1.1">Generador C1.1</option>
+                        <option value="GR A 1.2.1">Generador A1.2.1</option>
+                        <option value="GR B 1.2.1">Generador B1.2.1</option>
+                        <option value="GR C 1.2.1">Generador C1.2.1</option>
+                    </select>
+                </div>
+
+                <div class="selector-group">
+                    <span class="selector-label">Tipo de prueba:</span>
+                    <select id="tipo-prueba-select" class="editable-field">
+                        <option value="vacío">Prueba de Vacío</option>
+                        <option value="carga">Prueba con Carga</option>
+                    </select>
+                </div>
+            </div>
+           
+            <table class="header-table">
+                <tbody><tr>
+                    <td width="30%"><strong>GENERADORES DE EMERGENCIA</strong></td>
+                    <td width="40%" class="field-required">
+                        Parte de Ejecución - 
+                        <label class="fecha-auto-label">
+                            <input type="checkbox" id="fecha-auto" checked> Automático
+                        </label>
+                        Fecha: <span class="editable-field required-field datetime-field" contenteditable="false" id="fecha-prueba">--/--/----</span> 
+                        Hora: <span class="editable-field required-field datetime-field" contenteditable="false" id="hora-prueba">--:--</span> &nbsp;&nbsp; 
+                        No. de Ticket: <span class="editable-field required-field" contenteditable="true" id="numero-ticket"></span>
+                    </td>
+                    <td width="30%" style="text-align: right;">Hoja 1 de 1</td>
+                </tr>
+            </tbody></table>
+
+            <h3 id="titulo-prueba">PRUEBA DE VACÍO DE GENERADOR - SEMANAL - QRO01</h3>
+           
+            <div class="section-title">DATOS DEL EQUIPO</div>
+           
+            <table>
+                <tbody><tr>
+                    <td rowspan="2" width="20%"><strong>TAG:</strong> <span id="generador-tag" class="editable-field">GR A 1.1</span></td>
+                    <td width="30%" class="field-required"><strong>UBICACIÓN:</strong> <span class="editable-field required-field" contenteditable="true" id="ubicacion-generador">Área de generadores</span></td>
+                    <td width="25%" class="field-required"><strong>MARCA:</strong> <span class="editable-field required-field" contenteditable="true" id="marca-generador">ROLLS-ROYCE</span></td>
+                    <td width="25%" class="field-required"><strong>MODELO:</strong> <span class="editable-field required-field" contenteditable="true" id="modelo-generador">MTU20V400X025500</span></td>
+                </tr>
+                <tr>
+                    <td class="field-required"><strong>SITE:</strong> <span class="editable-field required-field" contenteditable="true" id="site-generador">Vesta Park</span></td>
+                    <td class="field-required"><strong>CAPACIDAD:</strong> <span class="editable-field required-field" contenteditable="true" id="capacidad-generador">2,275 Kw / 2,844 KVA</span></td>
+                    <td class="field-required"><strong>SERIAL:</strong> <span class="editable-field required-field" contenteditable="true" id="serial-generador">95030503414</span></td>
+                </tr>
+            </tbody></table>
+           
+            <table>
+                <thead>
+                    <tr>
+                        <th width="5%">Item</th>
+                        <th width="45%">ACTIVIDAD</th>
+                        <th width="10%">BIEN</th>
+                        <th width="10%">MAL</th>
+                        <th width="30%">REGISTRO DE PARÁMETROS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Nivel de electrolito en baterías</td>
+                        <td><div class="check-field" data-item="1" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="1" data-status="mal"></div></td>
+                        <td rowspan="3">
+                            <div class="section-title">BATERÍAS</div>
+                            <div class="parameters">
+                                <div class="param-group">
+                                    <div class="param-header">Tensión de Flotación</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="tension-flotacion" data-validation="number" data-min="0" data-max="50">24.5</span> V
+                                        <div class="validation-message">Debe ser un número entre 0 y 50</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">Estado de carga</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="estado-carga" data-validation="number" data-min="0" data-max="100">100</span>%
+                                        <div class="validation-message">Debe ser un número entre 0 and 100</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Capacidad de baterías (cargadas y sin alarmas)</td>
+                        <td><div class="check-field" data-item="2" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="2" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>No oxidación y fijación correcta de terminales en baterías</td>
+                        <td><div class="check-field" data-item="3" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="3" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Medición de temperatura</td>
+                        <td><div class="check-field" data-item="4" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="4" data-status="mal"></div></td>
+                        <td rowspan="9">
+                            <div class="section-title">GENERADOR (Tensión LL 408V - 552V)</div>
+                            <div class="parameters">
+                                <div class="param-group">
+                                    <div class="param-header">Tensión L1-L2</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="tension-l1l2" data-validation="number" data-min="408" data-max="552">480</span> V
+                                        <div class="validation-message">Debe ser un número entre 408 y 552</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">Tensión L2-L3</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="tension-l2l3" data-validation="number" data-min="408" data-max="552">481</span> V
+                                        <div class="validation-message">Debe ser un número entre 408 y 552</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">Tensión L3-L1</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="tension-l3l1" data-validation="number" data-min="408" data-max="552">480</span> V
+                                        <div class="validation-message">Debe ser un número entre 408 y 552</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">Tensión L1-N</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="tension-l1n" data-validation="number" data-min="200" data-max="320">277</span> V
+                                        <div class="validation-message">Debe ser un número entre 200 y 320</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">Tensión L2-N</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="tension-l2n" data-validation="number" data-min="200" data-max="320">277</span> V
+                                        <div class="validation-message">Debe ser un número entre 200 and 320</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">Tensión L3-N</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="tension-l3n" data-validation="number" data-min="200" data-max="320">278</span> V
+                                        <div class="validation-message">Debe ser un número entre 200 and 320</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">Frecuencia</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="frecuencia-generador" data-validation="number" data-min="55" data-max="65">60</span> Hz
+                                        <div class="validation-message">Debe ser un número entre 55 and 65</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Nivel de anticongelante</td>
+                        <td><div class="check-field" data-item="5" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="5" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Nivel de aceite</td>
+                        <td><div class="check-field" data-item="6" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="6" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Estado de presostatos (Temperatura + Nivel)</td>
+                        <td><div class="check-field" data-item="7" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="7" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>No fugas de líquidos en áreas de emergencia</td>
+                        <td><div class="check-field" data-item="8" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="8" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Estado del sistema de enfriamiento</td>
+                        <td><div class="check-field" data-item="9" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="9" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Estado del panel de control</td>
+                        <td><div class="check-field" data-item="10" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="10" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>Sin fugas de líquidos en tuberías oficiales</td>
+                        <td><div class="check-field" data-item="11" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="11" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>Nivel de combustible, debe ser &gt;30%</td>
+                        <td><div class="check-field" data-item="12" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="12" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td>Estado general del motor</td>
+                        <td><div class="check-field" data-item="13" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="13" data-status="mal"></div></td>
+                        <td rowspan="5">
+                            <div class="section-title">MOTOR DIESEL</div>
+                            <div class="parameters">
+                                <div class="param-group">
+                                    <div class="param-header">Temperatura anticongelante °F(40 - 220)</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="temp-motor" data-validation="number" data-min="40" data-max="220">85</span>°F
+                                        <div class="validation-message">Debe ser un número entre 40 y 220</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">Presión aceite (bar)</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="presion-aceite-motor" data-validation="number" data-min="0" data-max="10">4.2</span> bar
+                                        <div class="validation-message">Debe ser un número entre 0 y 10 bar</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">RPM motor</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="rpm-motor" data-validation="number" data-min="1700" data-max="1900">1800</span>
+                                        <div class="validation-message">Debe ser un número entre 1700 y 1900</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td>Nivel de aceite del motor</td>
+                        <td><div class="check-field" data-item="14" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="14" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>Fugas de aceite en motor</td>
+                        <td><div class="check-field" data-item="15" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="15" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td>Estado de filtros (aceite, aire, combustible)</td>
+                        <td><div class="check-field" data-item="16" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="16" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td>Nivel de refrigerante en motor</td>
+                        <td><div class="check-field" data-item="17" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="17" data-status="mal"></div></td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td>Conexión con BMS</td>
+                        <td><div class="check-field" data-item="18" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="18" data-status="mal"></div></td>
+                        <td rowspan="2">
+                            <div class="section-title">HISTORIAL</div>
+                            <div class="parameters">
+                                <div class="param-group">
+                                    <div class="param-header">N° de Arranques</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="numero-arranques" data-validation="number" data-min="0">0</span>
+                                        <div class="validation-message">Debe ser un número positivo</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">Horas de Operación</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="horas-operacion" data-validation="number" data-min="0">0</span> hrs
+                                        <div class="validation-message">Debe ser un número positivo</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">Consumo Diesel</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="consumo-diesel" data-validation="number" data-min="0">0</span> L
+                                        <div class="validation-message">Debe ser un número positivo</div>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <div class="param-header">Potencia</div>
+                                    <div class="validation-container">
+                                        <span class="editable-field number-input" contenteditable="true" id="potencia-generador" data-validation="number" data-min="0" data-max="2275">0</span> Kw
+                                        <div class="validation-message">Debe ser un número entre 0 y 2275</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td>Estado de bandas</td>
+                        <td><div class="check-field" data-item="19" data-status="bien"></div></td>
+                        <td><div class="check-field" data-item="19" data-status="mal"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+           
+            <div class="observations">
+                <div class="section-title">OBSERVACIONES</div>
+                <textarea id="observaciones-generador" placeholder="Registre aquí cualquier observación relevante..."></textarea>
+            </div>
+           
+            <div class="signature-section">
+                <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                    <div style="width: 48%; min-width: 300px;">
+                        <p class="field-required"><strong>REALIZÓ:</strong> <span class="required-field"></span></p>
+                        <p class="field-required">Nombre: <span class="editable-field required-field" contenteditable="true" id="nombre-realizo" style="min-width: 200px;"></span></p>
+                        <div class="signature-container">
+                            <p class="field-required">Firma: <span class="required-field"></span></p>
+                            <div class="signature-pad-container">
+                                <canvas id="signature-pad-realizo" class="signature-pad" width="450" height="270" style="touch-action: none;"></canvas>
+                                <div class="signature-instruction">Deslice el dedo para firmar</div>
+                            </div>
+                            <div class="signature-buttons">
+                                <button id="clear-signature-realizo" class="signature-clear">Limpiar</button>
+                                <button id="save-signature-realizo" class="signature-save">Guardar</button>
+                            </div>
+                            <div id="signature-display-realizo" class="signature-display" style="display: none;"></div>
+                            <div class="status-indicator" id="status-realizo">
+                                <div class="status-dot"></div>
+                                <span>Firma no guardada</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="width: 48%; min-width: 300px;">
+                        <p class="field-required"><strong>REVISÓ:</strong> <span class="required-field"></span></p>
+                        <p class="field-required">Nombre: <span class="editable-field required-field" contenteditable="true" id="nombre-reviso" style="min-width: 200px;"></span></p>
+                        <div class="signature-container">
+                            <p class="field-required">Firma: <span class="required-field"></span></p>
+                            <div class="signature-pad-container">
+                                <canvas id="signature-pad-reviso" class="signature-pad" width="450" height="270" style="touch-action: none;"></canvas>
+                                <div class="signature-instruction">Deslice el dedo para firmar</div>
+                            </div>
+                            <div class="signature-buttons">
+                                <button id="clear-signature-reviso" class="signature-clear">Limpiar</button>
+                                <button id="save-signature-reviso" class="signature-save">Guardar</button>
+                            </div>
+                            <div id="signature-display-reviso" class="signature-display" style="display: none;"></div>
+                            <div class="status-indicator" id="status-reviso">
+                                <div class="status-dot"></div>
+                                <span>Firma no guardada</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+        <div class="sharing-buttons">
+            <button id="pdfBtn" class="pdf">Generar PDF</button>
+            <div class="share-buttons-container">
+                <button class="share-btn word" id="generateWord">
+                    <img src="https://cdn-icons-png.flaticon.com/512/732/732220.png" class="share-icon" alt="Word">
+                    Generar Word
+                </button>
+                <!-- BOTÓN COPIAR ENLACE ELIMINADO -->
+            </div>
+        </div>
+    </div>
+
+    <button id="floatingNextButton" class="floating-next-button" title="Ir al siguiente campo">
+        ↓<span>Siguiente</span>
+    </button>
+
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Confirmar acción</h3>
+            <p id="modalMessage">¿Está seguro que desea realizar esta acción?</p>
+            <div class="modal-buttons">
+                <button class="modal-button cancel" id="modalCancel">Cancelar</button>
+                <button class="modal-button confirm" id="modalConfirm">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="save-status" id="saveStatus">Datos guardados</div>
+    <div class="auto-save-indicator" id="autoSaveIndicator">Guardando...</div>
+
+    <script>
+        (function() {
+            let state = {
+                formData: {},
+                currentPdfBlob: null,
+                autoSaveTimeout: null,
+                signaturePads: {},
+                isGenerating: false,
+                modalCallback: null,
+                currentTheme: 'theme-blue',
+                currentFocusIndex: 0,
+                fechaInterval: null
+            };
+
+            const domRefs = {};
+
+            function init() {
+                console.log('Iniciando app móvil con PDF tablet...');
+                cacheDOM();
+                setupBasicEvents();
+                updateDateTime();
+                loadFormData();  // <-- Se ejecuta al cargar la página
+                
+                setTimeout(() => {
+                    const loader = document.getElementById('initialLoading');
+                    if (loader) loader.classList.add('hidden');
+                }, 300);
+
+                const fechaAuto = document.getElementById('fecha-auto');
+                if (fechaAuto && fechaAuto.checked) {
+                    state.fechaInterval = setInterval(updateDateTime, 60000);
+                }
+
+                if ('ontouchstart' in window) {
+                    document.body.classList.add('touch-device');
+                }
+            }
+
+            function cacheDOM() {
+                const ids = [
+                    'fecha-prueba', 'hora-prueba', 'fecha-auto',
+                    'generador-select', 'tipo-prueba-select',
+                    'nombre-generador-seleccionado', 'generador-tag',
+                    'titulo-prueba', 'pdfBtn', 'generateWord',
+                    'confirmationModal', 'modalTitle', 'modalMessage',
+                    'modalConfirm', 'modalCancel', 'saveStatus',
+                    'autoSaveIndicator', 'floatingNextButton'
+                ];
+                ids.forEach(id => {
+                    domRefs[id] = document.getElementById(id);
+                });
+            }
+
+            function setupBasicEvents() {
+                document.querySelectorAll('.check-field').forEach(field => {
+                    field.addEventListener('click', handleCheckClick);
+                });
+
+                document.addEventListener('input', debounce(handleFieldInput, 500));
+                document.addEventListener('blur', handleFieldBlur, true);
+
+                const fechaAuto = document.getElementById('fecha-auto');
+                if (fechaAuto) {
+                    fechaAuto.addEventListener('change', toggleFechaAutomatico);
+                }
+
+                document.getElementById('generador-select')?.addEventListener('change', handleGeneratorChange);
+                document.getElementById('tipo-prueba-select')?.addEventListener('change', handleTestTypeChange);
+
+                document.getElementById('pdfBtn')?.addEventListener('click', handlePDFClick);
+                document.getElementById('generateWord')?.addEventListener('click', handleWordClick);
+
+                document.getElementById('modalConfirm')?.addEventListener('click', handleModalConfirm);
+                document.getElementById('modalCancel')?.addEventListener('click', hideModal);
+
+                const floatBtn = document.getElementById('floatingNextButton');
+                if (floatBtn) {
+                    floatBtn.addEventListener('click', moveToNextField);
+                }
+
+                setupSignatureLazyLoad();
+
+                if ('ontouchstart' in window) {
+                    setupAutoScroll();
+                }
+            }
+
+            function updateDateTime() {
+                const now = new Date();
+                const fecha = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+                const hora = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+                
+                const fechaElem = document.getElementById('fecha-prueba');
+                const horaElem = document.getElementById('hora-prueba');
+                
+                if (fechaElem) {
+                    fechaElem.textContent = fecha;
+                    fechaElem.classList.add('datetime-updated');
+                    setTimeout(() => fechaElem.classList.remove('datetime-updated'), 1000);
+                }
+                if (horaElem) {
+                    horaElem.textContent = hora;
+                    horaElem.classList.add('datetime-updated');
+                    setTimeout(() => horaElem.classList.remove('datetime-updated'), 1000);
+                }
+                
+                state.formData['fecha-prueba'] = fecha;
+                state.formData['hora-prueba'] = hora;
+                saveToStorage();
+            }
+
+            function toggleFechaAutomatico(e) {
+                const isAuto = e.target.checked;
+                const fechaSpan = document.getElementById('fecha-prueba');
+                const horaSpan = document.getElementById('hora-prueba');
+                
+                if (fechaSpan) fechaSpan.contentEditable = !isAuto;
+                if (horaSpan) horaSpan.contentEditable = !isAuto;
+                
+                if (isAuto) {
+                    updateDateTime();
+                    if (state.fechaInterval) clearInterval(state.fechaInterval);
+                    state.fechaInterval = setInterval(updateDateTime, 60000);
+                } else {
+                    if (state.fechaInterval) {
+                        clearInterval(state.fechaInterval);
+                        state.fechaInterval = null;
+                    }
+                }
+                
+                state.formData['fecha-auto'] = isAuto;
+                saveToStorage();
+            }
+
+            function handleCheckClick(e) {
+                const field = e.currentTarget;
+                const item = field.dataset.item;
+                const status = field.dataset.status;
+                
+                document.querySelectorAll(`.check-field[data-item="${item}"]`).forEach(el => {
+                    el.classList.remove('checked');
+                });
+                
+                field.classList.add('checked');
+                state.formData[`check-${item}`] = status === 'bien';
+                saveToStorage();
+                showSaveStatus();
+            }
+
+            function handleFieldInput(e) {
+                const field = e.target;
+                if (!field.matches('[contenteditable="true"], textarea, select')) return;
+                
+                const id = field.id;
+                let value;
+                
+                if (field.tagName === 'SELECT') value = field.value;
+                else if (field.tagName === 'TEXTAREA') value = field.value;
+                else value = field.textContent;
+                
+                state.formData[id] = value;
+                
+                const validationType = field.dataset.validation;
+                if (validationType) {
+                    validateField(field, value);
+                }
+                
+                saveToStorage();
+            }
+
+            function handleFieldBlur(e) {
+                const field = e.target;
+                if (!field.matches('[contenteditable="true"], textarea, select')) return;
+                
+                const validationType = field.dataset.validation;
+                if (!validationType) return;
+                
+                let value;
+                if (field.tagName === 'SELECT') value = field.value;
+                else if (field.tagName === 'TEXTAREA') value = field.value;
+                else value = field.textContent;
+                
+                const min = field.dataset.min ? parseFloat(field.dataset.min) : undefined;
+                const max = field.dataset.max ? parseFloat(field.dataset.max) : undefined;
+                const numValue = parseFloat(value);
+                
+                if (value && (isNaN(numValue) || 
+                    (min !== undefined && numValue < min) || 
+                    (max !== undefined && numValue > max))) {
+                    
+                    if (field.tagName === 'SELECT') field.value = '';
+                    else if (field.tagName === 'TEXTAREA') field.value = '';
+                    else field.textContent = '';
+                }
+            }
+
+            function validateField(field, value) {
+                const min = field.dataset.min ? parseFloat(field.dataset.min) : undefined;
+                const max = field.dataset.max ? parseFloat(field.dataset.max) : undefined;
+                const numValue = parseFloat(value);
+                const isValid = !isNaN(numValue) && 
+                    (min === undefined || numValue >= min) && 
+                    (max === undefined || numValue <= max);
+                
+                const container = field.closest('.validation-container');
+                if (container) {
+                    const msg = container.querySelector('.validation-message');
+                    if (msg) msg.style.display = isValid ? 'none' : 'block';
+                }
+                
+                if (isValid) field.classList.remove('validation-error');
+                else field.classList.add('validation-error');
+                
+                return isValid;
+            }
+
+            function handleGeneratorChange(e) {
+                const value = e.target.value;
+                const tag = document.getElementById('generador-tag');
+                const nombre = document.getElementById('nombre-generador-seleccionado');
+                
+                if (tag) tag.textContent = value;
+                if (nombre) nombre.textContent = `GENERADOR ${value}`;
+                
+                state.formData['generador-tag'] = value;
+                state.formData['generador-select'] = value;
+                
+                const theme = value.includes('B') ? 'theme-blue' : 
+                             value.includes('A') ? 'theme-orange' : 'theme-purple';
+                applyTheme(theme);
+                
+                saveToStorage();
+                showSaveStatus();
+            }
+
+            function handleTestTypeChange(e) {
+                const value = e.target.value;
+                const titulo = document.getElementById('titulo-prueba');
+                
+                if (titulo) {
+                    titulo.textContent = value === 'carga' ? 
+                        'PRUEBA CON CARGA DE GENERADOR - QRO01' : 
+                        'PRUEBA DE VACÍO DE GENERADOR - SEMANAL - QRO01';
+                }
+                
+                state.formData['tipo-prueba-select'] = value;
+                saveToStorage();
+                showSaveStatus();
+            }
+
+            function applyTheme(theme) {
+                document.body.className = theme;
+                const container = document.querySelector('.container');
+                if (container) container.className = `container ${theme}`;
+                state.currentTheme = theme;
+                state.formData.currentTheme = theme;
+            }
+
+            function setupSignatureLazyLoad() {
+                const canvases = document.querySelectorAll('.signature-pad');
+                
+                canvases.forEach(canvas => {
+                    canvas.addEventListener('click', loadSignaturePad, { once: true });
+                    canvas.addEventListener('touchstart', loadSignaturePad, { once: true });
+                });
+                
+                document.querySelectorAll('#clear-signature-realizo, #save-signature-realizo, #clear-signature-reviso, #save-signature-reviso').forEach(btn => {
+                    btn.addEventListener('click', loadSignaturePad, { once: true });
+                });
+            }
+
+            async function loadSignaturePad() {
+                if (window.SignaturePad) return;
+                
+                try {
+                    await loadScript('https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js');
+                    initSignaturePads();
+                } catch (error) {
+                    console.error('Error loading signature pad:', error);
+                }
+            }
+
+            function initSignaturePads() {
+                if (!window.SignaturePad) return;
+                
+                const config = { minWidth: 1.5, maxWidth: 2.5, throttle: 5 };
+                
+                const canvasR = document.getElementById('signature-pad-realizo');
+                if (canvasR && !state.signaturePads.realizo) {
+                    state.signaturePads.realizo = new SignaturePad(canvasR, config);
+                    setupSignatureEvents('realizo');
+                }
+                
+                const canvasRev = document.getElementById('signature-pad-reviso');
+                if (canvasRev && !state.signaturePads.reviso) {
+                    state.signaturePads.reviso = new SignaturePad(canvasRev, config);
+                    setupSignatureEvents('reviso');
+                }
+            }
+
+            function setupSignatureEvents(type) {
+                const clearBtn = document.getElementById(`clear-signature-${type}`);
+                const saveBtn = document.getElementById(`save-signature-${type}`);
+                
+                if (clearBtn) {
+                    clearBtn.addEventListener('click', () => clearSignature(type));
+                }
+                if (saveBtn) {
+                    saveBtn.addEventListener('click', () => saveSignature(type));
+                }
+            }
+
+            function clearSignature(type) {
+                const pad = state.signaturePads[type];
+                if (pad) {
+                    pad.clear();
+                    const display = document.getElementById(`signature-display-${type}`);
+                    if (display) {
+                        display.style.display = 'none';
+                        display.innerHTML = '';
+                    }
+                    delete state.formData[`signature${type.charAt(0).toUpperCase() + type.slice(1)}`];
+                    updateSignatureStatus(type, false);
+                    saveToStorage();
+                }
+            }
+
+            function saveSignature(type) {
+                const pad = state.signaturePads[type];
+                if (!pad || pad.isEmpty()) {
+                    showModal('Firma requerida', 'Por favor, dibuje su firma primero.', true);
+                    return;
+                }
+                
+                const dataURL = pad.toDataURL();
+                const display = document.getElementById(`signature-display-${type}`);
+                if (display) {
+                    display.innerHTML = `<img src="${dataURL}" style="width:100%;">`;
+                    display.style.display = 'block';
+                }
+                
+                state.formData[`signature${type.charAt(0).toUpperCase() + type.slice(1)}`] = dataURL;
+                updateSignatureStatus(type, true);
+                saveToStorage();
+                showSaveStatus();
+            }
+
+            function updateSignatureStatus(type, isSaved) {
+                const statusEl = document.getElementById(`status-${type}`);
+                if (!statusEl) return;
+                
+                const dot = statusEl.querySelector('.status-dot');
+                const text = statusEl.querySelector('span');
+                
+                if (dot) dot.className = isSaved ? 'status-dot saved' : 'status-dot';
+                if (text) text.textContent = isSaved ? 'Firma guardada' : 'Firma no guardada';
+            }
+
+            const focusSequence = [
+                'tension-l1l2', 'tension-l2l3', 'tension-l3l1', 'frecuencia-generador',
+                'tension-l1n', 'tension-l2n', 'tension-l3n', 'horas-operacion',
+                'tension-flotacion', 'temp-motor', 'presion-aceite-motor',
+                'numero-arranques', 'rpm-motor'
+            ];
+
+            function setupAutoScroll() {
+                focusSequence.forEach((fieldId, index) => {
+                    const field = document.getElementById(fieldId);
+                    if (!field) return;
+                    
+                    field.addEventListener('focus', () => {
+                        state.currentFocusIndex = index;
+                        updateFloatingButton();
+                    });
+                    
+                    field.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            moveToNextField();
+                        }
+                    });
+                });
+            }
+
+            function moveToNextField() {
+                const nextIndex = state.currentFocusIndex + 1;
+                if (nextIndex >= focusSequence.length) {
+                    document.getElementById('floatingNextButton')?.classList.remove('show');
+                    return;
+                }
+                
+                const nextFieldId = focusSequence[nextIndex];
+                const nextField = document.getElementById(nextFieldId);
+                
+                if (nextField) {
+                    state.currentFocusIndex = nextIndex;
+                    nextField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setTimeout(() => nextField.focus(), 400);
+                    updateFloatingButton();
+                }
+            }
+
+            function updateFloatingButton() {
+                const btn = document.getElementById('floatingNextButton');
+                if (btn) {
+                    if (state.currentFocusIndex < focusSequence.length - 1) {
+                        btn.classList.add('show');
+                    } else {
+                        btn.classList.remove('show');
+                    }
+                }
+            }
+
+            function validateRequiredFields() {
+                const required = [
+                    {id: 'numero-ticket', name: 'Número de ticket'},
+                    {id: 'ubicacion-generador', name: 'Ubicación'},
+                    {id: 'marca-generador', name: 'Marca'},
+                    {id: 'modelo-generador', name: 'Modelo'},
+                    {id: 'site-generador', name: 'Site'},
+                    {id: 'capacidad-generador', name: 'Capacidad'},
+                    {id: 'serial-generador', name: 'Serial'},
+                    {id: 'nombre-realizo', name: 'Nombre de quien realizó'},
+                    {id: 'nombre-reviso', name: 'Nombre de quien revisó'}
+                ];
+                
+                let isValid = true;
+                let message = '';
+                
+                required.forEach(field => {
+                    const el = document.getElementById(field.id);
+                    if (el && (!el.textContent || el.textContent.trim() === '')) {
+                        el.classList.add('validation-error');
+                        isValid = false;
+                        message += `• ${field.name} es obligatorio\n`;
+                    }
+                });
+                
+                if (!state.formData.signatureRealizo) {
+                    isValid = false;
+                    message += '• Firma de quien realizó es obligatoria\n';
+                }
+                if (!state.formData.signatureReviso) {
+                    isValid = false;
+                    message += '• Firma de quien revisó es obligatoria\n';
+                }
+                
+                return { isValid, message };
+            }
+
+            function loadScript(url) {
+                return new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = url;
+                    script.onload = resolve;
+                    script.onerror = reject;
+                    document.head.appendChild(script);
+                });
+            }
+
+            // ===== FUNCIÓN PDF MEJORADA: ABRE EN NAVEGADOR + DESCARGA =====
+            async function generatePDF() {
+                return new Promise((resolve, reject) => {
+                    const loadingOverlay = document.createElement('div');
+                    loadingOverlay.className = 'loading-overlay';
+                    loadingOverlay.innerHTML = '<div class="spinner"></div><div>Generando PDF (formato tablet)...</div>';
+                    document.body.appendChild(loadingOverlay);
+
+                    const originalTheme = state.currentTheme;
+                    document.body.classList.remove('theme-blue', 'theme-orange', 'theme-purple');
+                    document.querySelector('.container').classList.remove('theme-blue', 'theme-orange', 'theme-purple');
+                    document.body.classList.add(originalTheme);
+                    document.querySelector('.container').classList.add(originalTheme);
+
+                    if (state.formData.signatureRealizo) {
+                        document.getElementById('signature-display-realizo').style.display = 'block';
+                    }
+                    if (state.formData.signatureReviso) {
+                        document.getElementById('signature-display-reviso').style.display = 'block';
+                    }
+
+                    const formClone = document.getElementById('form-container').cloneNode(true);
+                    formClone.classList.remove('theme-blue', 'theme-orange', 'theme-purple');
+                    formClone.classList.add(originalTheme);
+
+                    const elementsToHide = formClone.querySelectorAll(
+                        '.generator-selector, .signature-clear, .signature-save, .signature-buttons, .signature-pad, .sharing-buttons, .status-indicator, .signature-instruction, .floating-next-button, #fecha-auto, .fecha-auto-label'
+                    );
+                    elementsToHide.forEach(el => el.remove());
+                    
+                    formClone.querySelectorAll('.signature-display').forEach(el => {
+                        el.style.display = 'block';
+                        el.style.border = 'none';
+                    });
+
+                    const pdfContainer = document.createElement('div');
+                    pdfContainer.style.position = 'absolute';
+                    pdfContainer.style.left = '-9999px';
+                    pdfContainer.style.top = '0';
+                    pdfContainer.style.backgroundColor = '#ffffff';
+                    pdfContainer.style.padding = '0';
+                    pdfContainer.style.margin = '0';
+                    pdfContainer.style.boxSizing = 'border-box';
+                    pdfContainer.style.width = '1280px';
+                    
+                    pdfContainer.appendChild(formClone);
+                    document.body.appendChild(pdfContainer);
+                    
+                    formClone.style.position = 'relative';
+                    formClone.style.left = 'auto';
+                    formClone.style.width = '100%';
+                    formClone.style.maxWidth = '100%';
+                    formClone.style.margin = '0';
+                    formClone.style.padding = '15px 5px';
+                    
+                    formClone.querySelectorAll('table').forEach(table => {
+                        table.style.width = '100%';
+                        table.style.maxWidth = '100%';
+                        table.style.margin = '0 auto';
+                        table.style.tableLayout = 'fixed';
+                    });
+                    
+                    formClone.querySelectorAll('td, th').forEach(cell => {
+                        cell.style.padding = '6px 4px';
+                        cell.style.fontSize = '14px';
+                    });
+                    
+                    formClone.querySelectorAll('.section-title').forEach(title => {
+                        title.style.padding = '6px 8px';
+                        title.style.fontSize = '16px';
+                        title.style.margin = '10px 0 5px 0';
+                    });
+                    
+                    formClone.querySelectorAll('.editable-field').forEach(field => {
+                        field.style.minWidth = '40px';
+                        field.style.padding = '3px';
+                        field.style.fontSize = '13px';
+                    });
+                    
+                    formClone.querySelectorAll('.parameters').forEach(param => {
+                        param.style.gap = '5px';
+                    });
+                    
+                    formClone.querySelectorAll('.param-group').forEach(group => {
+                        group.style.padding = '5px';
+                        group.style.marginBottom = '5px';
+                    });
+
+                    const isSamsungTab = /Samsung|SM-|GT-/i.test(navigator.userAgent) || 
+                                        (window.innerWidth >= 800 && window.innerWidth <= 1280);
+
+                    const options = {
+                        scale: isSamsungTab ? 2.2 : 2.0,
+                        useCORS: true,
+                        logging: false,
+                        backgroundColor: '#ffffff',
+                        width: 1280,
+                        windowWidth: 1280,
+                        allowTaint: false,
+                        foreignObjectRendering: false,
+                        onclone: (clonedDoc) => {
+                            if (isSamsungTab) {
+                                clonedDoc.body.style.fontSize = '15px';
+                            }
+                        }
+                    };
+
+                    setTimeout(() => {
+                        html2canvas(formClone, options).then(canvas => {
+                            document.body.removeChild(pdfContainer);
+                            document.body.removeChild(loadingOverlay);
+                            
+                            const { jsPDF } = window.jspdf;
+                            
+                            const pdf = new jsPDF({
+                                orientation: 'portrait',
+                                unit: 'mm',
+                                format: 'a4',
+                                compress: true
+                            });
+                            
+                            const pageWidth = 210;
+                            const pageHeight = 297;
+                            const marginHorizontal = 2;
+                            const imgWidth = pageWidth - (marginHorizontal * 2);
+                            
+                            let imgHeight = (canvas.height * imgWidth) / canvas.width;
+                            const maxHeight = pageHeight - 4;
+                            
+                            let finalX = marginHorizontal;
+                            let finalY = 2;
+                            let finalWidth = imgWidth;
+                            let finalHeight = imgHeight;
+                            
+                            if (imgHeight > maxHeight) {
+                                const scaleFactor = maxHeight / imgHeight;
+                                finalHeight = maxHeight;
+                                finalWidth = imgWidth * scaleFactor;
+                                finalX = marginHorizontal + (imgWidth - finalWidth) / 2;
+                            } else {
+                                finalY = 2 + (maxHeight - imgHeight) / 2;
+                            }
+                            
+                            const imgQuality = 0.95;
+                            const imgData = canvas.toDataURL('image/jpeg', imgQuality);
+                            
+                            pdf.addImage(imgData, 'JPEG', finalX, finalY, finalWidth, finalHeight, undefined, 'FAST');
+                            
+                            if (pdf.getNumberOfPages() > 1) {
+                                for (let i = pdf.getNumberOfPages(); i > 1; i--) {
+                                    pdf.deletePage(i);
+                                }
+                            }
+                            
+                            const site = document.getElementById('site-generador')?.textContent || 'Sitio';
+                            const generator = document.getElementById('generador-tag')?.textContent || 'Generador';
+                            const fechaPrueba = document.getElementById('fecha-prueba')?.textContent || 'Fecha';
+                            const fileName = `Prueba_Generador_${site}_${generator}_${fechaPrueba.replace(/\//g, '-')}.pdf`;
+
+                            const pdfBlob = pdf.output('blob');
+                            const pdfUrl = URL.createObjectURL(pdfBlob);
+
+                            // === LO MEJOR DE AMBOS MUNDOS: ABRIR EN NAVEGADOR + DESCARGA ===
+                            // 1. Abrir en nueva pestaña (si el navegador lo permite)
+                            const pdfWindow = window.open(pdfUrl, '_blank');
+                            
+                            // 2. Descargar como respaldo (siempre funciona)
+                            const link = document.createElement('a');
+                            link.href = pdfUrl;
+                            link.download = fileName;  // Atributo download fuerza la descarga
+                            document.body.appendChild(link);
+                            link.click();  // Inicia la descarga
+                            document.body.removeChild(link);
+
+                            // Limpiar y mostrar mensaje de éxito
+                            setTimeout(() => {
+                                URL.revokeObjectURL(pdfUrl);
+                                if (pdfWindow) {
+                                    showToast('✅ PDF abierto en el navegador y descargado');
+                                } else {
+                                    showToast('✅ PDF descargado (pop-ups bloqueados)');
+                                }
+                            }, 100);
+
+                            resolve();
+                        }).catch(error => {
+                            if (pdfContainer.parentNode) document.body.removeChild(pdfContainer);
+                            if (loadingOverlay.parentNode) document.body.removeChild(loadingOverlay);
+                            reject(error);
+                        });
+                    }, 200);
+                });
+            }
+
+            // Función auxiliar showToast (mejorada)
+            function showToast(message) {
+                const toast = document.createElement('div');
+                toast.style.cssText = `
+                    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+                    background: #4CAF50; color: white; padding: 12px 24px; 
+                    border-radius: 8px; z-index: 10000; font-size: 16px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.3); animation: fadeInOut 2.5s ease;
+                `;
+                toast.textContent = message;
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2400);
+            }
+
+            async function handlePDFClick(e) {
+                if (state.isGenerating) return;
+                
+                const validation = validateRequiredFields();
+                if (!validation.isValid) {
+                    showModal('Campos incompletos', validation.message, true);
+                    return;
+                }
+                
+                state.isGenerating = true;
+                const btn = e.target;
+                btn.disabled = true;
+                btn.textContent = 'Generando...';
+                
+                try {
+                    await Promise.all([
+                        loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
+                        loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')
+                    ]);
+                    
+                    await generatePDF();
+                } catch (error) {
+                    console.error('PDF error:', error);
+                    showModal('Error', 'Error al generar PDF', true);
+                } finally {
+                    state.isGenerating = false;
+                    btn.disabled = false;
+                    btn.textContent = 'Generar PDF';
+                }
+            }
+
+            // ===== FUNCIÓN WORD MEJORADA - CON EL MISMO FORMATO PROFESIONAL =====
+            async function handleWordClick(e) {
+                if (state.isGenerating) return;
+                
+                const validation = validateRequiredFields();
+                if (!validation.isValid) {
+                    showModal('Campos incompletos', validation.message, true);
+                    return;
+                }
+                
+                state.isGenerating = true;
+                const btn = e.target.closest('button');
+                btn.disabled = true;
+                btn.innerHTML = 'Generando...';
+                
+                try {
+                    await loadScript('https://cdn.jsdelivr.net/npm/docx@8.0.0/build/index.min.js');
+                    await generateWordProfessional();
+                } catch (error) {
+                    console.error('Word error:', error);
+                    showModal('Error', 'Error al generar Word: ' + error.message, true);
+                } finally {
+                    state.isGenerating = false;
+                    btn.disabled = false;
+                    btn.innerHTML = '<img src="https://cdn-icons-png.flaticon.com/512/732/732220.png" class="share-icon" alt="Word"> Generar Word';
+                }
+            }
+
+            // Función profesional de Word (tomada del segundo código y adaptada)
+            async function generateWordProfessional() {
+                if (!window.docx) {
+                    showModal("Error", "La librería para generar Word no se cargó correctamente.", true);
+                    return;
+                }
+
+                const { Document, Paragraph, TextRun, HeadingLevel, Packer, Table, TableRow, TableCell, WidthType, AlignmentType } = window.docx;
+               
+                const site = document.getElementById('site-generador').textContent || 'Sitio';
+                const generator = document.getElementById('generador-tag').textContent || 'Generador';
+                const fechaPrueba = document.getElementById('fecha-prueba').textContent || 'Fecha';
+                const fileName = `Prueba_Generador_${site}_${generator}_${fechaPrueba.replace(/\//g, '-')}.docx`;
+               
+                const loadingOverlay = document.createElement('div');
+                loadingOverlay.className = 'loading-overlay';
+                loadingOverlay.innerHTML = `
+                    <div class="spinner"></div>
+                    <div>Generando documento Word...</div>
+                `;
+                document.body.appendChild(loadingOverlay);
+
+                try {
+                    const doc = new Document({
+                        styles: {
+                            paragraphStyles: [{
+                                id: "normal",
+                                name: "Normal",
+                                run: {
+                                    size: 22,
+                                    font: "Arial",
+                                },
+                                paragraph: {
+                                    spacing: { line: 276 },
+                                    alignment: AlignmentType.LEFT
+                                }
+                            }],
+                            default: {
+                                document: {
+                                    run: {
+                                        font: "Arial",
+                                        size: 22,
+                                    },
+                                    paragraph: {
+                                        alignment: AlignmentType.LEFT,
+                                        spacing: { line: 276 },
+                                    }
+                                }
+                            }
+                        },
+                        sections: [{
+                            properties: {},
+                            children: [
+                                new Paragraph({
+                                    text: "Ascenty",
+                                    heading: HeadingLevel.HEADING_1,
+                                    alignment: AlignmentType.CENTER,
+                                    spacing: { after: 400 }
+                                }),
+                                new Paragraph({
+                                    text: `GENERADOR - ${generator}`,
+                                    heading: HeadingLevel.HEADING_2,
+                                    alignment: AlignmentType.CENTER,
+                                    spacing: { after: 400 }
+                                }),
+                               
+                                new Paragraph({
+                                    text: "DATOS GENERALES",
+                                    heading: HeadingLevel.HEADING_3,
+                                    spacing: { after: 200 }
+                                }),
+                                new Paragraph({
+                                    children: [
+                                        new TextRun({ text: "Fecha: ", bold: true }),
+                                        new TextRun(fechaPrueba),
+                                        new TextRun({ text: "\tHora: ", bold: true }),
+                                        new TextRun(document.getElementById('hora-prueba').textContent),
+                                        new TextRun({ text: "\tTicket: ", bold: true }),
+                                        new TextRun(document.getElementById('numero-ticket').textContent)
+                                    ],
+                                    spacing: { after: 150 }
+                                }),
+                               
+                                new Paragraph({
+                                    text: "DATOS DEL EQUIPO",
+                                    heading: HeadingLevel.HEADING_3,
+                                    spacing: { after: 200 }
+                                }),
+                                new Table({
+                                    width: { size: 100, type: WidthType.PERCENTAGE },
+                                    rows: [
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({
+                                                    children: [new Paragraph({ text: "TAG:", bold: true })],
+                                                    width: { size: 20, type: WidthType.PERCENTAGE }
+                                                }),
+                                                new TableCell({
+                                                    children: [new Paragraph(generator)],
+                                                    width: { size: 30, type: WidthType.PERCENTAGE }
+                                                }),
+                                                new TableCell({
+                                                    children: [new Paragraph({ text: "UBICACIÓN:", bold: true })],
+                                                    width: { size: 25, type: WidthType.PERCENTAGE }
+                                                }),
+                                                new TableCell({
+                                                    children: [new Paragraph(document.getElementById('ubicacion-generador').textContent)],
+                                                    width: { size: 25, type: WidthType.PERCENTAGE }
+                                                })
+                                            ]
+                                        }),
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "MARCA:", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('marca-generador').textContent)] }),
+                                                new TableCell({ children: [new Paragraph({ text: "MODELO:", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('modelo-generador').textContent)] })
+                                            ]
+                                        }),
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "SITE:", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(site)] }),
+                                                new TableCell({ children: [new Paragraph({ text: "CAPACIDAD:", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('capacidad-generador').textContent)] })
+                                            ]
+                                        }),
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "SERIAL:", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('serial-generador').textContent)] }),
+                                                new TableCell({ children: [new Paragraph("")] }),
+                                                new TableCell({ children: [new Paragraph("")] })
+                                            ]
+                                        })
+                                    ]
+                                }),
+                               
+                                new Paragraph({
+                                    text: "ITEMS DE ACTIVIDADES",
+                                    heading: HeadingLevel.HEADING_3,
+                                    spacing: { before: 400, after: 200 }
+                                }),
+                                new Table({
+                                    width: { size: 100, type: WidthType.PERCENTAGE },
+                                    columnWidths: [1000, 6000, 3000],
+                                    rows: [
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "Item", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph({ text: "Actividad", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph({ text: "Estado", bold: true })] })
+                                            ]
+                                        }),
+                                        ...Array.from({ length: 19 }, (_, i) => {
+                                            const itemNumber = i + 1;
+                                            const actividades = [
+                                                "Nivel de electrolito en baterías",
+                                                "Capacidad de baterías (cargadas y sin alarmas)",
+                                                "No oxidación y fijación correcta de terminales en baterías",
+                                                "Medición de temperatura",
+                                                "Nivel de anticongelante",
+                                                "Nivel de aceite",
+                                                "Estado de presostatos (Temperatura + Nivel)",
+                                                "No fugas de líquidos en áreas de emergencia",
+                                                "Estado del sistema de enfriamiento",
+                                                "Estado del panel de control",
+                                                "Sin fugas de líquidos en tuberías oficiales",
+                                                "Nivel de combustible, debe ser >30%",
+                                                "Estado general del motor",
+                                                "Nivel de aceite del motor",
+                                                "Fugas de aceite en motor",
+                                                "Estado de filtros (aceite, aire, combustible)",
+                                                "Nivel de refrigerante en motor",
+                                                "Conexión con BMS",
+                                                "Estado de bandas"
+                                            ];
+                                           
+                                            return new TableRow({
+                                                children: [
+                                                    new TableCell({ children: [new Paragraph(itemNumber.toString())] }),
+                                                    new TableCell({ children: [new Paragraph(actividades[i])] }),
+                                                    new TableCell({ children: [new Paragraph(
+                                                        (function(num) {
+                                                            const bien = document.querySelector(`.check-field[data-item="${num}"][data-status="bien"]`);
+                                                            const mal = document.querySelector(`.check-field[data-item="${num}"][data-status="mal"]`);
+                                                            if (bien && bien.classList.contains('checked')) return "BIEN";
+                                                            if (mal && mal.classList.contains('checked')) return "MAL";
+                                                            return "NO REVISADO";
+                                                        })(itemNumber)
+                                                    )] })
+                                                ]
+                                            });
+                                        })
+                                    ]
+                                }),
+                               
+                                new Paragraph({
+                                    text: "PARÁMETROS TÉCNICOS",
+                                    heading: HeadingLevel.HEADING_3,
+                                    spacing: { before: 400, after: 200 }
+                                }),
+                                new Table({
+                                    width: { size: 100, type: WidthType.PERCENTAGE },
+                                    columnWidths: [4000, 2000, 4000, 2000],
+                                    rows: [
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "Tensión de Flotación", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('tension-flotacion').textContent + " V")] }),
+                                                new TableCell({ children: [new Paragraph({ text: "Estado de carga", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('estado-carga').textContent + "%")] })
+                                            ]
+                                        }),
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "Tensión L1-L2", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('tension-l1l2').textContent + " V")] }),
+                                                new TableCell({ children: [new Paragraph({ text: "Tensión L1-N", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('tension-l1n').textContent + " V")] })
+                                            ]
+                                        }),
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "Tensión L2-L3", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('tension-l2l3').textContent + " V")] }),
+                                                new TableCell({ children: [new Paragraph({ text: "Tensión L2-N", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('tension-l2n').textContent + " V")] })
+                                            ]
+                                        }),
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "Tensión L3-L1", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('tension-l3l1').textContent + " V")] }),
+                                                new TableCell({ children: [new Paragraph({ text: "Tensión L3-N", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('tension-l3n').textContent + " V")] })
+                                            ]
+                                        }),
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "Frecuencia", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('frecuencia-generador').textContent + " Hz")] }),
+                                                new TableCell({ children: [new Paragraph("")] }),
+                                                new TableCell({ children: [new Paragraph("")] })
+                                            ]
+                                        }),
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "Temperatura anticongelante", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('temp-motor').textContent + "°F")] }),
+                                                new TableCell({ children: [new Paragraph({ text: "N° de Arranques", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('numero-arranques').textContent)] })
+                                            ]
+                                        }),
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "Presión aceite", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('presion-aceite-motor').textContent + " bar")] }),
+                                                new TableCell({ children: [new Paragraph({ text: "Horas Operación", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('horas-operacion').textContent + " hrs")] })
+                                            ]
+                                        }),
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph({ text: "RPM motor", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('rpm-motor').textContent)] }),
+                                                new TableCell({ children: [new Paragraph({ text: "Consumo Diesel", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('consumo-diesel').textContent + " L")] })
+                                            ]
+                                        }),
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({ children: [new Paragraph("")] }),
+                                                new TableCell({ children: [new Paragraph("")] }),
+                                                new TableCell({ children: [new Paragraph({ text: "Potencia", bold: true })] }),
+                                                new TableCell({ children: [new Paragraph(document.getElementById('potencia-generador').textContent + " Kw")] })
+                                            ]
+                                        })
+                                    ]
+                                }),
+                               
+                                new Paragraph({
+                                    text: "OBSERVACIONES",
+                                    heading: HeadingLevel.HEADING_3,
+                                    spacing: { before: 400, after: 200 }
+                                }),
+                                new Paragraph({
+                                    text: document.getElementById('observaciones-generador').value || "Sin observaciones",
+                                    spacing: { after: 400 }
+                                }),
+                               
+                                new Paragraph({
+                                    text: "FIRMAS",
+                                    heading: HeadingLevel.HEADING_3,
+                                    spacing: { before: 400, after: 200 }
+                                }),
+                                new Table({
+                                    width: { size: 100, type: WidthType.PERCENTAGE },
+                                    rows: [
+                                        new TableRow({
+                                            children: [
+                                                new TableCell({
+                                                    children: [
+                                                        new Paragraph({ text: "REALIZÓ:", bold: true }),
+                                                        new Paragraph(document.getElementById('nombre-realizo').textContent || "N/A"),
+                                                        new Paragraph("Firma: ___________________________________")
+                                                    ],
+                                                    width: { size: 50, type: WidthType.PERCENTAGE }
+                                                }),
+                                                new TableCell({
+                                                    children: [
+                                                        new Paragraph({ text: "REVISÓ:", bold: true }),
+                                                        new Paragraph(document.getElementById('nombre-reviso').textContent || "N/A"),
+                                                        new Paragraph("Firma: ___________________________________")
+                                                    ],
+                                                    width: { size: 50, type: WidthType.PERCENTAGE }
+                                                })
+                                            ]
+                                        })
+                                    ]
+                                })
+                            ]
+                        }]
+                    });
+
+                    Packer.toBlob(doc)
+                        .then(blob => {
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.href = url;
+                            a.download = fileName;
+                            document.body.appendChild(a);
+                            a.click();
+                            document.body.removeChild(a);
+                           
+                            setTimeout(() => URL.revokeObjectURL(url), 100);
+                           
+                            document.body.removeChild(loadingOverlay);
+                            showToast('Documento Word generado correctamente');
+                        })
+                        .catch(error => {
+                            console.error('Error al generar Word:', error);
+                            showModal('Error', 'Error al generar el documento Word.', true);
+                            
+                            if (loadingOverlay.parentNode) {
+                                document.body.removeChild(loadingOverlay);
+                            }
+                        });
+
+                } catch (error) {
+                    console.error('Error en generación Word:', error);
+                    showModal('Error', 'Error grave al generar documento: ' + error.message, true);
+                    
+                    if (loadingOverlay.parentNode) {
+                        document.body.removeChild(loadingOverlay);
+                    }
+                }
+            }
+
+            function saveToStorage() {
+                const indicator = document.getElementById('autoSaveIndicator');
+                if (indicator) indicator.classList.add('show');
+                
+                clearTimeout(state.autoSaveTimeout);
+                state.autoSaveTimeout = setTimeout(() => {
+                    try {
+                        localStorage.setItem('generatorTestFormData', JSON.stringify(state.formData));
+                    } catch (e) {}
+                    if (indicator) setTimeout(() => indicator.classList.remove('show'), 500);
+                }, 500);
+            }
+
+            function loadFormData() {
+                try {
+                    const saved = localStorage.getItem('generatorTestFormData');
+                    if (saved) {
+                        state.formData = JSON.parse(saved);
+                        
+                        document.querySelectorAll('[contenteditable="true"], textarea, select').forEach(field => {
+                            const id = field.id;
+                            
+                            const resetIds = [
+                                'numero-ticket', 'nombre-realizo', 'nombre-reviso'
+                            ];
+                            
+                            if (resetIds.includes(id)) {
+                                if (field.tagName === 'SELECT') field.value = '';
+                                else if (field.tagName === 'TEXTAREA') field.value = '';
+                                else field.textContent = '';
+                                return;
+                            }
+                            
+                            if (state.formData[id] !== undefined) {
+                                if (field.tagName === 'SELECT') field.value = state.formData[id];
+                                else if (field.tagName === 'TEXTAREA') field.value = state.formData[id];
+                                else field.textContent = state.formData[id];
+                            }
+                        });
+                        
+                        delete state.formData.signatureRealizo;
+                        delete state.formData.signatureReviso;
+                        
+                        ['realizo', 'reviso'].forEach(type => {
+                            const display = document.getElementById(`signature-display-${type}`);
+                            if (display) {
+                                display.style.display = 'none';
+                                display.innerHTML = '';
+                            }
+                            updateSignatureStatus(type, false);
+                        });
+                        
+                        if (state.formData.currentTheme) {
+                            applyTheme(state.formData.currentTheme);
+                        } else {
+                            applyTheme('theme-orange');
+                        }
+                        
+                        const fechaAuto = document.getElementById('fecha-auto');
+                        if (fechaAuto && state.formData['fecha-auto'] !== undefined) {
+                            fechaAuto.checked = state.formData['fecha-auto'];
+                        }
+                        
+                        const generadorTag = document.getElementById('generador-tag');
+                        const nombreGen = document.getElementById('nombre-generador-seleccionado');
+                        if (generadorTag && nombreGen) {
+                            nombreGen.textContent = `GENERADOR ${generadorTag.textContent}`;
+                        }
+                        
+                        document.querySelectorAll('.check-field').forEach(field => {
+                            field.classList.remove('checked');
+                        });
+                        
+                        const generadorSelect = document.getElementById('generador-select');
+                        if (generadorSelect) {
+                            const valorGenerador = generadorSelect.value;
+                            const themeCorrecto = valorGenerador.includes('B') ? 'theme-blue' : 
+                                                  valorGenerador.includes('A') ? 'theme-orange' : 'theme-purple';
+                            applyTheme(themeCorrecto);
+                        }
+                        
+                    } else {
+                        document.querySelectorAll('#numero-ticket, #nombre-realizo, #nombre-reviso').forEach(field => {
+                            if (field.tagName === 'TEXTAREA' || field.tagName === 'SELECT') field.value = '';
+                            else field.textContent = '';
+                        });
+                    }
+                } catch (e) {
+                    console.log('Error al cargar datos');
+                    document.querySelectorAll('#numero-ticket, #nombre-realizo, #nombre-reviso').forEach(field => {
+                        if (field.tagName === 'TEXTAREA' || field.tagName === 'SELECT') field.value = '';
+                        else field.textContent = '';
+                    });
+                }
+            }
+
+            function showSaveStatus() {
+                const status = document.getElementById('saveStatus');
+                if (status) {
+                    status.classList.add('show');
+                    setTimeout(() => status.classList.remove('show'), 2000);
+                }
+            }
+
+            function showModal(title, message, isAlert = false) {
+                const modal = document.getElementById('confirmationModal');
+                const modalTitle = document.getElementById('modalTitle');
+                const modalMsg = document.getElementById('modalMessage');
+                const cancelBtn = document.getElementById('modalCancel');
+                
+                if (modalTitle) modalTitle.textContent = title;
+                if (modalMsg) modalMsg.textContent = message;
+                if (cancelBtn) cancelBtn.style.display = isAlert ? 'none' : 'block';
+                
+                if (modal) modal.style.display = 'flex';
+            }
+
+            function hideModal() {
+                const modal = document.getElementById('confirmationModal');
+                if (modal) modal.style.display = 'none';
+            }
+
+            function handleModalConfirm() {
+                hideModal();
+            }
+
+            function debounce(fn, delay) {
+                let timer;
+                return function(...args) {
+                    clearTimeout(timer);
+                    timer = setTimeout(() => fn.apply(this, args), delay);
+                };
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+            window.addEventListener('beforeunload', () => {
+                if (state.fechaInterval) clearInterval(state.fechaInterval);
+            });
+        })();
+    </script>
+</body>
+</html>
